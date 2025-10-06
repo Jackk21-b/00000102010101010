@@ -1,0 +1,365 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Website Kelas</title>
+  <style>
+    :root{--bg:#f7f8fb;--card:#ffffff;--accent:#4f46e5;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial; margin:0; background:var(--bg); color:#111}
+    header{background:linear-gradient(90deg,#eef2ff,transparent);padding:28px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:54px;height:54px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:2px 0 0;color:var(--muted);font-size:13px}.container{max-width:1100px;margin:20px auto;padding:0 16px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 4px 18px rgba(15,23,42,0.06)}
+.col-4{grid-column:span 4}
+.col-8{grid-column:span 8}
+.col-12{grid-column:span 12}
+
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.small{font-size:13px;color:var(--muted)}
+
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 6px;text-align:left;border-bottom:1px solid #f1f5f9}
+th{font-size:12px;color:var(--muted)}
+
+.btn{display:inline-block;padding:8px 10px;border-radius:8px;background:var(--accent);color:white;text-decoration:none;font-size:13px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(79,70,229,0.12)}
+
+input,select,textarea{width:100%;padding:8px;border-radius:8px;border:1px solid #e6e9ef;font-size:14px}
+label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+.flex{display:flex;gap:10px;align-items:center}
+
+.socials a{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;border:1px solid #eef2ff;text-decoration:none;font-size:13px;margin-right:8px}
+
+footer{max-width:1100px;margin:28px auto;padding:0 16px;color:var(--muted);font-size:13px}
+
+@media(max-width:900px){.col-4,.col-8{grid-column:span 12}}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" id="logoText">K</div>
+      <div>
+        <h1 id="className">Kelas A</h1>
+        <p class="lead" id="classDesc">Portal kelas sederhana — jadwal, absensi, jabatan &amp; kontak</p>
+      </div>
+    </div>
+    <div style="min-width:220px;text-align:right">
+      <div style="margin-bottom:6px"><strong id="teacherName">Wali Kelas: Pak Budi</strong></div>
+      <div class="small">Terakhir disimpan: <span id="lastSaved">-</span></div>
+    </div>
+  </header>  <main class="container">
+    <div class="grid">
+      <!-- Left column: info -->
+      <div class="card col-4">
+        <div class="section-title"><h3 style="margin:0">Info Kelas</h3><span class="small">Edit cepat</span></div>
+        <label>Nama Kelas</label>
+        <input id="inputClassName" placeholder="Contoh: Kelas XII IPA 1" /><label style="margin-top:8px">Wali Kelas</label>
+    <input id="inputTeacher" placeholder="Nama wali kelas" />
+
+    <label style="margin-top:8px">Deskripsi singkat</label>
+    <textarea id="inputDesc" rows="3" placeholder="Contoh: Kelas yang aktif belajar..."></textarea>
+
+    <div style="margin-top:10px;display:flex;gap:8px">
+      <button class="btn" id="saveInfoBtn">Simpan</button>
+      <button class="btn ghost" id="resetDataBtn">Reset Data</button>
+    </div>
+
+    <hr style="margin:14px 0;border:none;border-top:1px solid #f3f4f6" />
+
+    <div>
+      <h4 style="margin:0 0 8px 0">Media Sosial Kelas</h4>
+      <div class="socials">
+        <a href="#" id="linkInstagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Instagram</a>
+        <a href="#" id="linkYouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 7s-.2-1.4-.8-2a3.2 3.2 0 0 0-2.2-.8C16.6 4 12 4 12 4s-4.6 0-6.9.2a3.2 3.2 0 0 0-2.2.8C2.2 5.6 2 7 2 7S2 8.6 2 10.2V13.8C2 15.4 2.2 17 2.2 17s.2 1.4.8 2a3.2 3.2 0 0 0 2.2.8C7.4 20 12 20 12 20s4.6 0 6.9-.2a3.2 3.2 0 0 0 2.2-.8c.6-.6.8-2 .8-2s.2-1.6.2-3.2V10.2C22 8.6 22 7 22 7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> YouTube</a>
+      </div>
+      <label style="margin-top:10px">Link Instagram</label>
+      <input id="inputInsta" placeholder="https://instagram.com/kelasA" />
+      <label style="margin-top:8px">Link YouTube</label>
+      <input id="inputYT" placeholder="https://youtube.com/channel/xxx" />
+    </div>
+  </div>
+
+  <!-- Right column: jadwal & piket -->
+  <div class="card col-8">
+    <div class="section-title"><h3 style="margin:0">Jadwal Pelajaran</h3><span class="small">Atur jadwal harian</span></div>
+    <div id="scheduleArea"></div>
+    <hr style="margin:12px 0;border:none;border-top:1px solid #f3f4f6" />
+    <div class="section-title"><h3 style="margin:0">Jadwal Piket</h3><span class="small">Siapa bertugas hari ini</span></div>
+    <div id="piketArea"></div>
+    <div style="margin-top:10px;display:flex;gap:8px">
+      <button class="btn" id="addPiketBtn">Tambah Piket</button>
+      <button class="btn ghost" id="shufflePiketBtn">Acak Piket</button>
+    </div>
+  </div>
+
+  <!-- Absensi -->
+  <div class="card col-12">
+    <div class="section-title"><h3 style="margin:0">Absensi</h3><span class="small">Catat kehadiran siswa</span></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <div style="flex:1;min-width:200px">
+        <label>Nama Siswa</label>
+        <input id="studentName" placeholder="Nama lengkap" />
+      </div>
+      <div style="width:150px">
+        <label>Status</label>
+        <select id="statusSelect"><option value="Hadir">Hadir</option><option value="Izin">Izin</option><option value="Sakit">Sakit</option><option value="Alpa">Alpa</option></select>
+      </div>
+      <div style="width:150px">
+        <label>Tanggal</label>
+        <input id="dateInput" type="date" />
+      </div>
+      <div style="align-self:flex-end">
+        <button class="btn" id="addAttendanceBtn">Tambah</button>
+        <button class="btn ghost" id="exportCsvBtn">Export CSV</button>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;overflow:auto;max-height:320px">
+      <table id="attendanceTable">
+        <thead><tr><th>Nama</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Jabatan -->
+  <div class="card col-4">
+    <div class="section-title"><h3 style="margin:0">Jabatan</h3><span class="small">Daftar tugas &amp; pemegang</span></div>
+    <div id="rolesArea"></div>
+    <div style="margin-top:8px">
+      <label>Nama Jabatan</label>
+      <input id="roleNameInput" placeholder="Misal: Ketua Kelas" />
+      <label style="margin-top:8px">Nama Pemegang</label>
+      <input id="roleHolderInput" placeholder="Nama siswa" />
+      <div style="margin-top:8px;display:flex;gap:8px"><button class="btn" id="addRoleBtn">Tambah Jabatan</button><button class="btn ghost" id="clearRolesBtn">Hapus Semua</button></div>
+    </div>
+  </div>
+
+  <!-- Sidebar: quick actions -->
+  <div class="card col-8">
+    <div class="section-title"><h3 style="margin:0">Aksi Cepat</h3><span class="small">Fitur tambahan</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="btn" id="downloadBackupBtn">Download Backup (JSON)</button>
+      <button class="btn ghost" id="restoreBackupBtn">Restore dari Backup</button>
+      <input type="file" id="fileRestoreInput" style="display:none" />
+    </div>
+    <hr style="margin:12px 0;border:none;border-top:1px solid #f3f4f6" />
+    <div>
+      <h4 style="margin:0 0 8px 0">Petunjuk singkat</h4>
+      <ul style="margin:8px 0 0 18px;color:var(--muted)">
+        <li>Data disimpan di browser (localStorage).</li>
+        <li>Gunakan tombol export untuk membuat CSV absensi.</li>
+        <li>Untuk berbagi online, host file ini di GitHub Pages atau Netlify.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+  </main>  <footer>
+    Dibuat dengan ❤️ — sesuaikan sesukamu. File ini menyimpan data di browser; gunakan backup sebelum menghapus.
+  </footer>  <script>
+    // Simple localStorage-backed app
+    const STORAGE_KEY = 'kelas_portal_v1';
+    const defaultData = {
+      info:{className:'Kelas A',desc:'Portal kelas sederhana',teacher:'Pak Budi'},
+      socials:{instagram:'',youtube:''},
+      schedule:[
+        {hari:'Senin',mapel:['Matematika','Bahasa Inggris','Fisika']},
+        {hari:'Selasa',mapel:['Biologi','PKN','Seni']}
+      ],
+      piket:['Aldi','Bunga','Citra'],
+      attendance:[],
+      roles:[{title:'Ketua Kelas',holder:'Aldi'},{title:'Sekretaris',holder:'Bunga'}],
+      updated: new Date().toISOString()
+    };
+
+    function load(){
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return {...defaultData};
+      try{return JSON.parse(raw)}catch(e){return {...defaultData}}
+    }
+    function save(data){
+      data.updated = new Date().toISOString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      document.getElementById('lastSaved').textContent = new Date(data.updated).toLocaleString();
+    }
+
+    // Render functions
+    const state = load();
+    document.getElementById('lastSaved').textContent = state.updated? new Date(state.updated).toLocaleString(): '-';
+
+    function renderInfo(){
+      document.getElementById('className').textContent = state.info.className;
+      document.getElementById('classDesc').textContent = state.info.desc;
+      document.getElementById('teacherName').textContent = 'Wali Kelas: ' + state.info.teacher;
+      document.getElementById('inputClassName').value = state.info.className;
+      document.getElementById('inputTeacher').value = state.info.teacher;
+      document.getElementById('inputDesc').value = state.info.desc;
+      document.getElementById('inputInsta').value = state.socials.instagram;
+      document.getElementById('inputYT').value = state.socials.youtube;
+      document.getElementById('logoText').textContent = state.info.className.charAt(0) || 'K';
+      document.getElementById('linkInstagram').href = state.socials.instagram || '#';
+      document.getElementById('linkYouTube').href = state.socials.youtube || '#';
+    }
+
+    function renderSchedule(){
+      const el = document.getElementById('scheduleArea');
+      el.innerHTML = '';
+      state.schedule.forEach((s,idx)=>{
+        const card = document.createElement('div');
+        card.style.marginBottom='10px';
+        card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><strong>${s.hari}</strong><div><button class='btn ghost' data-idx='${idx}' data-action='edit-sched'>Edit</button></div></div>`;
+        const list = document.createElement('div');
+        list.style.marginTop='8px';
+        list.innerHTML = '<ol style="margin:0 0 0 18px;padding:0">'+s.mapel.map(m=>`<li>${m}</li>`).join('')+'</ol>';
+        card.appendChild(list);
+        el.appendChild(card);
+      });
+    }
+
+    function renderPiket(){
+      const el = document.getElementById('piketArea');
+      el.innerHTML = '';
+      const ul = document.createElement('ul');
+      ul.style.margin='0'; ul.style.padding='0 0 0 18px';
+      state.piket.forEach((p,idx)=>{
+        const li = document.createElement('li');
+        li.style.marginBottom='6px';
+        li.innerHTML = `${p} <button class='btn ghost' data-idx='${idx}' data-action='rm-piket'>Hapus</button>`;
+        ul.appendChild(li);
+      });
+      el.appendChild(ul);
+    }
+
+    function renderAttendance(){
+      const tbody = document.querySelector('#attendanceTable tbody');
+      tbody.innerHTML = '';
+      state.attendance.slice().reverse().forEach((a,i)=>{
+        const tr = document.createElement('tr');
+        const idx = state.attendance.length-1-i;
+        tr.innerHTML = `<td>${a.name}</td><td>${a.date}</td><td>${a.status}</td><td><button class='btn ghost' data-idx='${idx}' data-action='del-att'>Hapus</button></td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderRoles(){
+      const el = document.getElementById('rolesArea');
+      el.innerHTML = '';
+      state.roles.forEach((r,idx)=>{
+        const row = document.createElement('div');
+        row.style.display='flex';row.style.justifyContent='space-between';row.style.alignItems='center';row.style.marginBottom='8px';
+        row.innerHTML = `<div><strong>${r.title}</strong><div class='small'>${r.holder}</div></div><div><button class='btn ghost' data-idx='${idx}' data-action='rm-role'>Hapus</button></div>`;
+        el.appendChild(row);
+      });
+    }
+
+    // Initial render
+    renderInfo(); renderSchedule(); renderPiket(); renderAttendance(); renderRoles();
+
+    // Event listeners
+    document.getElementById('saveInfoBtn').addEventListener('click', ()=>{
+      state.info.className = document.getElementById('inputClassName').value || 'Kelas A';
+      state.info.teacher = document.getElementById('inputTeacher').value || 'Pak/Bu';
+      state.info.desc = document.getElementById('inputDesc').value || '';
+      state.socials.instagram = document.getElementById('inputInsta').value;
+      state.socials.youtube = document.getElementById('inputYT').value;
+      save(state); renderInfo();
+      alert('Informasi tersimpan.');
+    });
+
+    document.getElementById('resetDataBtn').addEventListener('click', ()=>{
+      if(!confirm('Yakin ingin menghapus semua data dan mengembalikan ke default?')) return;
+      Object.assign(state, JSON.parse(JSON.stringify(defaultData)));
+      save(state); renderInfo(); renderSchedule(); renderPiket(); renderAttendance(); renderRoles();
+    });
+
+    document.getElementById('addPiketBtn').addEventListener('click', ()=>{
+      const name = prompt('Masukkan nama siswa untuk jadwal piket:');
+      if(name){ state.piket.push(name); save(state); renderPiket(); }
+    });
+
+    document.getElementById('shufflePiketBtn').addEventListener('click', ()=>{
+      for(let i=state.piket.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [state.piket[i],state.piket[j]]=[state.piket[j],state.piket[i]] }
+      save(state); renderPiket();
+    });
+
+    document.getElementById('addAttendanceBtn').addEventListener('click', ()=>{
+      const name = document.getElementById('studentName').value.trim();
+      const status = document.getElementById('statusSelect').value;
+      const date = document.getElementById('dateInput').value || new Date().toISOString().slice(0,10);
+      if(!name){ alert('Masukkan nama siswa.'); return; }
+      state.attendance.push({name,status,date}); save(state); renderAttendance(); document.getElementById('studentName').value='';
+    });
+
+    document.getElementById('attendanceTable').addEventListener('click',(e)=>{
+      const action = e.target.getAttribute('data-action');
+      const idx = e.target.getAttribute('data-idx');
+      if(action==='del-att'){ if(confirm('Hapus data absensi?')){ state.attendance.splice(idx,1); save(state); renderAttendance(); } }
+    });
+
+    document.getElementById('addRoleBtn').addEventListener('click', ()=>{
+      const title = document.getElementById('roleNameInput').value.trim();
+      const holder = document.getElementById('roleHolderInput').value.trim();
+      if(!title || !holder){ alert('Isi nama jabatan dan nama pemegang.'); return; }
+      state.roles.push({title,holder}); save(state); renderRoles(); document.getElementById('roleNameInput').value=''; document.getElementById('roleHolderInput').value='';
+    });
+
+    document.getElementById('rolesArea').addEventListener('click',(e)=>{
+      const action = e.target.getAttribute('data-action');
+      const idx = e.target.getAttribute('data-idx');
+      if(action==='rm-role'){ if(confirm('Hapus jabatan?')){ state.roles.splice(idx,1); save(state); renderRoles(); } }
+    });
+
+    document.getElementById('piketArea').addEventListener('click',(e)=>{
+      const action = e.target.getAttribute('data-action');
+      const idx = e.target.getAttribute('data-idx');
+      if(action==='rm-piket'){ state.piket.splice(idx,1); save(state); renderPiket(); }
+    });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', ()=>{
+      if(state.attendance.length===0){ alert('Belum ada data absensi.'); return; }
+      const rows = [['Nama','Tanggal','Status'], ...state.attendance.map(a=>[a.name,a.date,a.status])];
+      const csv = rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv],{type:'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download = `absensi_${new Date().toISOString().slice(0,10)}.csv`; a.click(); URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('downloadBackupBtn').addEventListener('click', ()=>{
+      const blob = new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download = `backup_kelas_${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('restoreBackupBtn').addEventListener('click', ()=>{ document.getElementById('fileRestoreInput').click(); });
+    document.getElementById('fileRestoreInput').addEventListener('change', (e)=>{
+      const f = e.target.files[0]; if(!f) return; const reader = new FileReader(); reader.onload = ()=>{ try{ const j = JSON.parse(reader.result); Object.assign(state,j); save(state); renderInfo(); renderSchedule(); renderPiket(); renderAttendance(); renderRoles(); alert('Restore berhasil'); }catch(err){alert('File tidak valid');} }; reader.readAsText(f);
+    });
+
+    document.getElementById('scheduleArea').addEventListener('click',(e)=>{
+      const action = e.target.getAttribute('data-action');
+      const idx = e.target.getAttribute('data-idx');
+      if(action==='edit-sched'){
+        const day = state.schedule[idx];
+        const newText = prompt('Masukkan mata pelajaran, pisahkan dengan koma', day.mapel.join(','));
+        if(newText!==null){ day.mapel = newText.split(',').map(s=>s.trim()).filter(Boolean); save(state); renderSchedule(); }
+      }
+    });
+
+    // Allow editing schedule days quickly
+    // If no schedule exists, initialize with weekdays
+    if(!state.schedule || state.schedule.length===0){ state.schedule = ['Senin','Selasa','Rabu','Kamis','Jumat'].map(h=>({hari:h,mapel:[]})); save(state); renderSchedule(); }
+
+    // Hook delete buttons in dynamic areas
+    document.querySelectorAll('[data-action="rm-role"]').forEach(x=>x.addEventListener('click',()=>{}));
+  </script></body>
+  </html>
